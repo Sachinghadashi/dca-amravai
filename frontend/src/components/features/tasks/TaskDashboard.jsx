@@ -121,6 +121,8 @@ const TaskDashboard = () => {
           ...t,
           description: t.description || '',
           assignedTo: t.assignedToName || 'N/A',
+          assignedToTaluka: t.assignedToTaluka || '',
+          assignedToVillage: t.assignedToVillage || '',
           assignedBy: t.createdByName || 'Admin',
           status: t.status ? t.status.toString().toUpperCase() : 'PENDING',
           priority: t.priority ? t.priority.toString().toUpperCase() : 'MEDIUM',
@@ -1026,6 +1028,12 @@ const TaskDashboard = () => {
                   <UserIcon style={{ width: '0.875rem' }} /> 
                   Assigned To: {selectedTask.assignedTo} {selectedTask.assignedToRole ? `(${selectedTask.assignedToRole.replace(/_/g, ' ')})` : ''}
                 </div>
+                {(selectedTask.assignedToVillage || selectedTask.assignedToTaluka) && (
+                  <div className="small text-white-50 d-flex align-items-center gap-1">
+                    <MapPinIcon style={{ width: '0.875rem' }} /> 
+                    Area: {[selectedTask.assignedToVillage, selectedTask.assignedToTaluka].filter(Boolean).join(', ')}
+                  </div>
+                )}
                 <div className="small text-white-50 d-flex align-items-center gap-1">
                   <CalendarIcon style={{ width: '0.875rem' }} /> 
                   {new Date(selectedTask.createdAt || Date.now()).toLocaleDateString('en-GB')}

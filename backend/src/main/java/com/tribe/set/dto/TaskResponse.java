@@ -29,6 +29,8 @@ public class TaskResponse {
     private String assignedToId;
     private String assignedToName;
     private String assignedToRole;
+    private String assignedToTaluka;
+    private String assignedToVillage;
 
     private String createdAt;
     private String updatedAt;
@@ -64,6 +66,8 @@ public class TaskResponse {
             res.assignedToId = assignee.getUserID();
             res.assignedToName = assignee.getName();
             res.assignedToRole = assignee.getRole().name();
+            res.assignedToTaluka = assignee.getTaluka();
+            res.assignedToVillage = assignee.getVillage();
         }
 
         if (remarks != null && !remarks.isEmpty()) {
@@ -151,6 +155,14 @@ public class TaskResponse {
 
     public String getAssignedToRole() {
         return assignedToRole;
+    }
+
+    public String getAssignedToTaluka() {
+        return assignedToTaluka;
+    }
+
+    public String getAssignedToVillage() {
+        return assignedToVillage;
     }
 
     public String getCreatedAt() {

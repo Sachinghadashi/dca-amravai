@@ -239,7 +239,8 @@ const Notifications = () => {
               .map((notification) => (
               <Card 
                 key={notification.id}
-                className={`border-0 shadow-sm rounded-4 overflow-hidden position-relative hover-shadow transition-all ${!notification.isRead ? 'bg-primary bg-opacity-5' : ''}`}
+                className={`border-0 shadow-sm rounded-4 overflow-hidden position-relative hover-shadow transition-all`}
+                style={{ backgroundColor: !notification.isRead ? '#f0f7ff' : '#ffffff' }}
               >
                 <div 
                   className="position-absolute h-100 top-0 start-0" 
